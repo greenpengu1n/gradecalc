@@ -9,7 +9,6 @@ final grade calculator website
 
 ### known issues:
 -  cant enter decimals (only integers)
--  contact hyperlink in footer currently has a place holder email
 
 ### future plans
 -  expand on about page
