@@ -8,7 +8,7 @@ final grade calculator website
 -  the lowest grade possible will show up in the box below
 
 ### known issues:
--  github complaints about improper DNS configuration, but github pages seem to work just fine
+-  none!
 
 ### future plans
 -  expand on about page
