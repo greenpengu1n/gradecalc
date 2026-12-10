@@ -8,9 +8,13 @@ final grade calculator website
 -  the lowest grade possible will show up in the box below
 
 ### known issues:
--  none :)
+-  github complaints about improper DNS configuration, but github pages seem to work just fine
 
 ### future plans
 -  expand on about page
 -  add sliders for input
 
+
+visit this website at https://artem-gradecalc.online or scan this qr code:
+
+<img src="https://github.com/greenpengu1n/gradecalc/blob/main/url_gradecalc.png?raw=true" width="500">
