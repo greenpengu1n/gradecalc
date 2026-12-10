@@ -18,3 +18,10 @@ final grade calculator website
 visit this website at https://artem-gradecalc.online or scan this qr code:
 
 <img src="https://github.com/greenpengu1n/gradecalc/blob/main/url_gradecalc.png?raw=true" width="500">
+
+<br>
+  <h2> Why? </h2>
+  <p>This website was made as a response to my history teacher's claim that we can't figure out what to get on a final without him puting the blank into grade book. Who wins now, Mr Welp?</p>
+  <br><br/>
+  <p>This website is running github's servers, as it is currently under development, so expect changes to be made frequently. I am also making a proper git repo with a testing branch. If you find any bugs, please report them <a href="https://github.com/greenpengu1n/gradecalc/issues/new/choose">here</a>.</p>
+</div>
