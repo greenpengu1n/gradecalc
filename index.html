@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Basic HTML setup and website formatting-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Grade Calculator</title>
+</head>
+<body bgcolor="#000000" text="#ffffff" link="#ffffff" vlink="#ffffff">
+<center>
+<font size="5">
+
+<!-- main content -->
+<h1>Final Grade Calculator</h1>
+
+<p>
+f(x) = (100 / w) &middot; ( z &minus; ((100 &minus; w) / 100) &middot; x )
+</p>
+<p>
+<i>w</i> = final exam weight, <i>x</i> = current grade,
+<i>z</i> = desired grade after the final, <i>y</i> = what you need on the final
+</p>
+
+<hr>
+<!-- space where you type in your grade -->
+<b>Final exam weight (w): <span id="wVal">10</span>%</b><br>
+<input type="number" id="wNum" style="font-size:13pt;height:20px;width:50px;" min="0" max="100" value="10">
+<br><br>
+
+<b>Current grade (x): <span id="xVal">95</span>%</b><br>
+<input type="number" id="xNum" style="font-size:13pt;height:20px;width:50px;" min="0" max="100" value="95">
+<br><br>
+
+<b>Desired grade (z): <span id="zVal">90</span>%</b><br>
+<input type="number" id="zNum" style="font-size:13pt;height:20px;width:50px;" min="0" max="100" value="90">
+<br><br>
+
+<table border="2" cellpadding="8" cellspacing="0">
+<tr>
+<td align="center"><b>Required final exam score (y):</b></td>
+<td align="center" id="output">...</td>
+</tr>
+</table>
+
+
+<!-- footer -->
+<div style="position:fixed; bottom:0; left:0; right:0; background:#000000; border-top:2px solid #444444;">
+<table border="0" width="100%" cellpadding="6" cellspacing="0">
+<tr>
+
+<td align="center" valign="top" width="33%">
+  <a href="about.html">About</a><br></br>
+</td>
+
+<td align="center" valign="top" width="33%">
+  <a href="https://github.com/greenpengu1n/gradecalc">source code</a><br><br/>
+</td>
+
+<td align="center" valign="top" width="33%">
+  <a href="mailto:example@mail.com"> contact me</a> </b><br>
+</td>
+
+</tr>
+</table>
+</div>
+
+
+
+
+</font>
+</center>
+
+<!-- functions -->
+<script>
+"use strict";
+
+var wNum = document.getElementById("wNum");
+var xNum = document.getElementById("xNum");
+var zNum = document.getElementById("zNum");
+
+function f(w, x, z) {
+    return (z - ((100 - w) / 100) * x) * (100 / w);
+}
+
+function clamp(v) {
+    if (isNaN(v)) { return 0; }
+    return Math.max(0, Math.min(100, v));
+}
+
+function sync() {
+    var w = clamp(Number(wNum.value));
+    var x = clamp(Number(xNum.value));
+    var z = clamp(Number(zNum.value));
+
+    wNum.value = w;
+    xNum.value = x;
+    zNum.value = z;
+
+    document.getElementById("wVal").textContent = w;
+    document.getElementById("xVal").textContent = x;
+    document.getElementById("zVal").textContent = z;
+
+    var y = f(w, x, z);
+    document.getElementById("output").innerHTML =
+        "<big><b>" + y.toFixed(2) + "</b></big>";
+}
+
+[wNum, xNum, zNum].forEach(function (el) {
+    el.addEventListener("input", sync);
+});
+
+sync();
+</script>
+
+</body>
+</html>
+
+<!-- if you are reading this, good job, you made it to the end! I made this website because Mr. Welp said we are all so smart, but cant figure out how to find our final grade after the test, so i took it personally, and decided on answering the challenge with this creation. -->
