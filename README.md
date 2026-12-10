@@ -8,10 +8,9 @@ final grade calculator website
 -  the lowest grade possible will show up in the box below
 
 ### known issues:
--  cant enter decimals (only integers)
+-  none :)
 
 ### future plans
 -  expand on about page
--  add button for desmos calculator
 -  add sliders for input
 
