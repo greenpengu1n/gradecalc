@@ -25,14 +25,17 @@ f(x) = (100 / w) &middot; ( z &minus; ((100 &minus; w) / 100) &middot; x )
 <!-- space where you type in your grade -->
 <b>Final exam weight (w): <span id="wVal">10</span>%</b><br>
 <input type="number" id="wNum" step="any" style="font-size:13pt;height:20px;width:80px;" min="0" max="100" value="10">
+<input type="range" id="wSlider" min="0" max="100" value="10">
 <br><br>
 
 <b>Current grade (x): <span id="xVal">0</span>%</b><br>
 <input type="number" id="xNum" step="any" style="font-size:13pt;height:20px;width:80px;" min="0" max="100" value="0">
+<input type="range" id="xSlider" min="0" max="100" value="0">
 <br><br>
 
 <b>Desired grade (z): <span id="zVal">0</span>%</b><br>
 <input type="number" id="zNum" step="any" style="font-size:13pt;height:20px;width:80px;" min="0" max="100" value="0">
+<input type="range" id="zSlider" min="0" max="100" value="0">
 <br><br>
 
 <table border="2" cellpadding="8" cellspacing="0">
@@ -107,17 +110,33 @@ function sync() {
         "<big><b>" + y.toFixed(2) + "</b></big>";
 }
 
-// Runs when you leave a field (blur/Enter): snaps it to a clean,
-// clamped value.
-function normalize(el) {
-    el.value = clamp(Number(el.value));
-    sync();
+// ---------- slider module ----------
+function makeSlider(num, sliderId) {
+    var slider = document.getElementById(sliderId);
+
+    slider.addEventListener("input", function () {
+        num.value = slider.value;
+        sync();
+    });
+
+    num.addEventListener("input", function () {
+        slider.value = clamp(Number(num.value));
+        sync();
+    });
+
+    num.addEventListener("change", function () {
+        num.value = clamp(Number(num.value));
+        slider.value = num.value;
+        sync();
+    });
+
+    return slider;
 }
 
-[wNum, xNum, zNum].forEach(function (el) {
-    el.addEventListener("input", sync);
-    el.addEventListener("change", function () { normalize(el); });
-});
+// wire up the three pairs
+makeSlider(wNum, "wSlider");
+makeSlider(xNum, "xSlider");
+makeSlider(zNum, "zSlider");
 
 sync();
 </script>
