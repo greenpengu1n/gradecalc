@@ -10,18 +10,20 @@
    <!DOCTYPE html>
    <html lang="en">
    <head>
-     <script src="common.js"></script>
-     <script>writeHead("Page title");</script>
+   <script src="common.js"></script>
+   <script>writePageStart("Page title");</script>
    </head>
    <body>
-     <script>openPage();</script>
-
      ... your content ...
 
-     <script>closePage();</script>
+   <script>closePage();</script>
      ... your page-specific script ...
    </body>
    </html>
+
+   writePageStart writes the favicon, meta tags, title, then
+   opens <body> (black bg, white text) and the centered wrapper.
+   closePage closes the wrapper and writes the shared footer.
 
    Change head/page/footer markup HERE, and every page updates.
    ============================================================ */
@@ -48,6 +50,7 @@ function closePage() {
     document.write('</font>');
     document.write('</center>');
     writeFooter();
+   
 }
 
 // The shared footer, identical on every page.
@@ -58,7 +61,7 @@ function writeFooter() {
     '<tr>' +
 
     '<td align="center" valign="top" width="33%">' +
-      '<a href="index.html">Home</a><br></br>' +
+      '<a href="index.html">Home</a><br><br>' +
       '<a href="about.html">About</a><br><br>' +
     '</td>' +
 
