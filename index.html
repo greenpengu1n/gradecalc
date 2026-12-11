@@ -58,8 +58,9 @@ f(x) = (100 / w) &middot; ( z &minus; ((100 &minus; w) / 100) &middot; x )
 <tr>
 
 <td align="center" valign="top" width="33%">
+  <a href="index.html">Home</a><br></br>
   <a href="about.html">About</a><br></br>
-  <a href="facts.html">Fun facts</a><br></br>
+  
 </td>
 
 <td align="center" valign="top" width="33%">
@@ -67,6 +68,7 @@ f(x) = (100 / w) &middot; ( z &minus; ((100 &minus; w) / 100) &middot; x )
 </td>
 
 <td align="center" valign="top" width="33%">
+  <a href="facts.html">Fun facts</a><br></br>
   <a href="mailto:support@artem-gradecalc.online"> contact me</a> </b><br>
 </td>
 
@@ -78,7 +80,7 @@ f(x) = (100 / w) &middot; ( z &minus; ((100 &minus; w) / 100) &middot; x )
 </font>
 </center>
 
-<!-- functions -->
+<!-- the script for calculations -->
 <script>
 "use strict";
 
@@ -111,7 +113,7 @@ function sync() {
         "<big><b>" + y.toFixed(2) + "</b></big>";
 }
 
-// ---------- slider module ----------
+// slider module
 function makeSlider(num, sliderId) {
     var slider = document.getElementById(sliderId);
 
@@ -134,7 +136,7 @@ function makeSlider(num, sliderId) {
     return slider;
 }
 
-// wire up the three pairs
+// make sliders work
 makeSlider(wNum, "wSlider");
 makeSlider(xNum, "xSlider");
 makeSlider(zNum, "zSlider");
