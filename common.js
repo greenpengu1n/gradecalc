@@ -70,7 +70,7 @@ function writeFooter() {
     '</td>' +
 
     '<td align="center" valign="top" width="33%">' +
-      '<a href="mailto:support@artem-gradecalc.online"> Contact me</a><br>' +
+      '<a href="mailto:support@artem-gradecalc.online"> Contact me</a><br><br>' +
       '<a href="facts.html">Fun facts</a><br><br>' +
     '</td>' +
 
