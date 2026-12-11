@@ -7,12 +7,6 @@ final grade calculator website
 -  enter you desired grade into the _"z"_ field 
 -  the lowest grade possible will show up in the box below
 
-### known issues:
--  none!
-
-### future plans
--  expand on about page
--  add sliders for input
 
 
 visit this website at https://artem-gradecalc.online or scan this qr code:
